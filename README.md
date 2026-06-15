@@ -1,19 +1,19 @@
-# React Enterprise Boilerplate
+# Project Management System
 
-A modern, scalable, and highly opinionated React boilerplate based on the **Feature-Sliced Design (FSD)** architecture. It is designed to prioritize vertical feature slices over flat file-type directories, making it perfect for enterprise-level applications.
+A robust, enterprise-grade project management system built with React 19. It utilizes a **Feature-Sliced Design (FSD)** architecture to prioritize vertical feature slices, making it scalable and highly maintainable.
 
 ## 🚀 Technologies Used
 
 - **Framework**: React 19
 - **Build Tool**: Vite
-- **Styling**: Tailwind CSS v4
+- **Styling**: Tailwind CSS v4, `tailwind-merge`
 - **State Management**: Zustand (Client State) & React Query (Server State)
 - **Routing**: React Router v7
 - **Validation**: Zod
 - **Networking**: Axios
 - **Mocking**: MSW (Mock Service Worker)
-- **Testing**: Vitest & React Testing Library
-- **Icons**: Lucide React
+- **Testing**: Vitest, React Testing Library
+- **UI Components & Tooling**: Storybook, Lucide React, Next Themes (Dark Mode), React Hot Toast, React Error Boundary
 
 ## 📂 Project Architecture (FSD)
 
@@ -58,12 +58,36 @@ Build the application for production:
 npm run build
 ```
 
+## 🛠️ Scripts & Tooling
+
+### Linting
+Check for linting errors across the codebase:
+```bash
+npm run lint
+```
+
+### Storybook (UI Component Explorer)
+Start the Storybook development server to view and develop components in isolation:
+```bash
+npm run storybook
+```
+
+Build Storybook for production deployment:
+```bash
+npm run build-storybook
+```
+
 ## 🧪 Testing
 
 Run the test suite using Vitest:
 
 ```bash
 npm run test
+```
+
+Watch mode for tests:
+```bash
+npm run test:watch
 ```
 
 For test coverage:
