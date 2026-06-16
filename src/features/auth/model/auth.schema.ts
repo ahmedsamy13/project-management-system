@@ -24,7 +24,8 @@ export interface User {
 
 export interface AuthResponse {
   user: User;
-  token: string;
+  accessToken: string;
+  refreshToken: string;
 }
 // ─── Derived Types ──────────────────────────────────────────────────
 export type Login = z.infer<typeof loginSchema>;

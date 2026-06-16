@@ -5,16 +5,18 @@ import toast from "react-hot-toast";
 
 export const useLogin = () => {
   const setCredentials = useAuthStore((state) => state.setCredentials);
+
   return useMutation({
     mutationFn: authApi.login,
-
     onSuccess: (response) => {
-      const { user, token } = response.data as any;
-      setCredentials(user, token);
-      toast.success(`Welcome Back ${user}`);
+      const { user, accessToken } = response.data.data;
+      setCredentials(user, accessToken);
+      toast.success(`Welcome Back ${user.firstName}`);
     },
     onError: (error: any) => {
-      toast.error(`Login failed: ${error?.message || "Unknown error"}`);
+      const message =
+        error?.response?.data?.message ?? error?.message ?? "Unknown error";
+      toast.error(`Login failed: ${message}`);
     },
   });
 };

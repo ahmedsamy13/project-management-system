@@ -9,9 +9,9 @@ export const useRegister = () => {
   return useMutation({
     mutationFn: authApi.register,
     onSuccess: (response) => {
-      const { user, token } = response.data as any;
-      setCredentials(user, token);
-      toast.success("Register successfully");
+      const { user, accessToken } = response.data.data;
+      setCredentials(user, accessToken);
+      toast.success(`Registered successfully, Welcome${user.firstName}`);
     },
     onError: (error: any) => {
       toast.error(`Register failed: ${error?.message || "Unknown error"}`);

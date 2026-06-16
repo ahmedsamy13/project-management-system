@@ -6,13 +6,11 @@ import { ProtectedRoute } from "./ProtectedRoute";
 import { PublicRoute } from "./PublicRoute";
 import { Spinner } from "@/shared/ui";
 import * as Pages from "./LazyImports";
+import RegisterPage from "@/pages/auth/RegisterPage";
+import LoginPage from "@/pages/auth/LoginPage";
 
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <Suspense fallback={<Spinner fullScreen />}>
-      {children}
-    </Suspense>
-  );
+  return <Suspense fallback={<Spinner fullScreen />}>{children}</Suspense>;
 }
 
 export const router = createBrowserRouter([
@@ -25,14 +23,11 @@ export const router = createBrowserRouter([
         children: [
           {
             path: ROUTES.LOGIN,
-            element: (
-              <div className="rounded-lg bg-white p-8 shadow-md">
-                <h2 className="mb-6 text-center text-2xl font-bold">Sign In</h2>
-                <p className="text-center text-gray-500">
-                  (Auth pages not fully implemented in template)
-                </p>
-              </div>
-            ),
+            element: <LoginPage />,
+          },
+          {
+            path: ROUTES.REGISTER,
+            element: <RegisterPage />,
           },
         ],
       },
